@@ -8,20 +8,18 @@ class GradeProvider extends StatefulWidget {
   @override
   State<GradeProvider> createState() => _GradeProviderState();
 
-  /// Convenience method to obtain provider from context.
   static GradeInherited of(BuildContext context) => GradeInherited._of(context);
 }
 
 class _GradeProviderState extends State<GradeProvider> {
-  // sample students
   List<Student> students = [
-    Student(id: 's1', name: 'Nguyễn Văn A'),
-    Student(id: 's2', name: 'Trần Thị B'),
-    Student(id: 's3', name: 'Lê Văn C'),
-    Student(id: 's4', name: 'Phạm Thị D'),
+    Student(id: 'sv001', name: 'Ngô Minh Hoàng'),
+    Student(id: 'sv002', name: 'Phạm Thu Trang'),
+    Student(id: 'sv003', name: 'Trần Quang Huy'),
+    Student(id: 'sv004', name: 'Lê Thị Khánh Linh'),
   ];
 
-  int _version = 0; // bump to notify dependent widgets
+  int _version = 0;
 
   void setScore(String id, double? score) {
     setState(() {
@@ -57,7 +55,7 @@ class GradeInherited extends InheritedWidget {
   final List<Student> students;
   final void Function(String id, double? score) setScore;
   final double average;
-  final int version; // change indicator
+  final int version;
 
   const GradeInherited({
     super.key,
@@ -75,7 +73,6 @@ class GradeInherited extends InheritedWidget {
     return result!;
   }
 
-  /// Only notify dependents when version changes (state updated)
   @override
   bool updateShouldNotify(covariant GradeInherited oldWidget) =>
       version != oldWidget.version;
